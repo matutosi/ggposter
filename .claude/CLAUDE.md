@@ -248,15 +248,12 @@ README.md と READMEjp.md を `rmarkdown::render()` で再生成した。
 - 検証: `knitr::purl()` で README/READMEjp の R 仕様を取り出し、`read_poster_yaml()`
   で読んだ同梱 YAML と `all.equal()` で比較して一致を確認。
 
-### 次にやること候補
+### 未了・次にやること
 
-**2026-09-02 に，前回挙げたテストの穴とリファクタリング候補はすべて片づけた**
-(上の「現在の状態」を見る)．いま残っているものは無い．
+**するべきことはこの一覧だけに書く** (ほかの節には番号で指す)．終わったら行を消し，経緯は [history](notes/history.md) へ．
+2026-12-22 にまとめる前の記述は history の「2026-12-22 (まとめる前の「次にやること」)」に原文がある．
 
-思いついたら足す:
+#### C. 相手待ち・別の機会
 
-- `card_table()` の CJK 判定は表全体を見る (gridExtra が `base_family` を
-  1つしか取らないため)．欧文と和文が混ざる表では，和文側に寄せている．
-  セル単位で分けたいなら `tableGrob` を通さない別経路が要る．
-- `poster_title()` の `funding_gap` にある `length(row_grobs) > 0` の分岐は，
-  `title` が必ず先に積まれるので**常に真**．消してよいが，害も無い．
+1. **表の CJK 判定をセル単位にする** (必要になったら)．`card_table()` は表全体を見て，欧文と和文が混ざる表は和文側に寄せている (gridExtra が `base_family` を 1 つしか取らないため)．セル単位で分けるには `tableGrob` を通さない別経路が要る．
+2. **`poster_title()` の常に真の分岐を消す** (害は無い)．`funding_gap` の `length(row_grobs) > 0` は，`title` が必ず先に積まれるので常に真．
